@@ -33,7 +33,7 @@
 
     <main class="max-w-7xl mx-auto p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
         
-        <!-- LEFT COLUMN: CONTROLS & INJECTION FORM (4 CORES) -->
+        <!-- LEFT COLUMN: CONTROLS & INJECTION FORM -->
         <div class="lg:col-span-4 space-y-6">
             
             <!-- 1. LIVE INJECTION CORE -->
@@ -106,10 +106,10 @@
                     <span class="text-gray-400 block">Dynamic Filter Gating States:</span>
                     <div class="flex flex-col gap-2">
                         <button id="btnBiasFrost" class="w-full text-left p-2 font-mono rounded border border-red-900 bg-red-950/30 text-red-400 shadow-sm transition">
-                            [-] Repulse 'frost' Tag ($\gamma = 0.15$)
+                            [-] Repulse 'frost' Tag (&gamma; = 0.15)
                         </button>
                         <button id="btnMutexMelee" class="w-full text-left p-2 font-mono rounded border border-amber-900 bg-amber-950/30 text-amber-400 shadow-sm transition">
-                            [Mutex] Ban 'melee' Tag ($\text{Weight} \to 0$)
+                            [Mutex] Ban 'melee' Tag (Weight &rarr; 0)
                         </button>
                     </div>
                 </div>
@@ -117,7 +117,7 @@
                 <!-- Momentum Multiplier Array Slider -->
                 <div class="space-y-2 bg-gray-950 p-3 rounded-lg border border-gray-800">
                     <div class="flex justify-between text-xs font-mono">
-                        <span class="text-orange-400">Accordion 'fire' Momentum ($\lambda$):</span>
+                        <span class="text-orange-400">Accordion 'fire' Momentum (&lambda;):</span>
                         <span class="text-orange-300 font-bold" id="lblFireMom">1.4x</span>
                     </div>
                     <input type="range" id="sliderFireMom" min="10" max="30" value="14" class="w-full accent-orange-500 bg-gray-800 h-1 appearance-none cursor-pointer">
@@ -132,7 +132,7 @@
         <!-- RIGHT COLUMN: MATHEMATICAL FORMULAS & RESULTS VISUALIZATION -->
         <div class="lg:col-span-8 space-y-6">
             
-            <!-- MATHEMATICAL EXPLICIT FORMULA MATRIX CARD -->
+            <!-- MATHEMATICAL EXPLICIT FORMULA MATRIX CARD (FIXED RENDER FROM image_304f46.png) -->
             <div class="bg-gray-900 border border-gray-800 rounded-xl p-5 shadow-xl font-mono">
                 <h2 class="text-xs font-bold text-indigo-400 uppercase tracking-widest border-b border-gray-800 pb-3 mb-4 flex items-center gap-2">
                     🧮 Active Pipeline Mathematical Formulation
@@ -144,17 +144,21 @@
                             $$W_f = W_b \times \gamma^{\text{bias}} \times \lambda^{\text{momentum}} \times \sigma^{\text{synergy}}$$
                         </div>
                     </div>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs pt-2 border-t border-gray-900 text-gray-400">
-                        <div>
-                            <span class="text-white font-bold block mb-1">Variables Legend:</span>
-                            * $W_b$: Baseline Registry Weight[cite: 1]<br>
-                            * $\gamma$: Repulsion Coefficient <span id="mathGammaValue" class="text-red-400 font-bold">(0.15 if active)</span><br>
-                            * $\lambda$: Momentum Expansion Step <span id="mathLambdaValue" class="text-orange-400 font-bold">(Dynamic Variable)</span>
+                    
+                    <!-- REVISED CLEAN STRUCTURAL HTML COMPLIANT LEGEND -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs pt-4 border-t border-gray-800 text-gray-400">
+                        <div class="space-y-1.5">
+                            <span class="text-gray-200 font-bold block mb-1 uppercase tracking-wider text-[10px]">Variables Legend:</span>
+                            <div>• <span class="text-indigo-400 font-bold font-serif italic">W<sub>b</sub></span> : Baseline Registry Weight</div>
+                            <div>• <span class="text-red-400 font-bold font-serif italic">&gamma;</span> (Gamma) : Repulsion Coefficient <span id="mathGammaValue" class="text-red-400/80 font-bold ml-1">(0.15 active)</span></div>
+                            <div>• <span class="text-orange-400 font-bold font-serif italic">&lambda;</span> (Lambda) : Momentum Expansion Step <span id="mathLambdaValue" class="text-orange-300 font-bold ml-1">(1.4x)</span></div>
                         </div>
-                        <div>
-                            <span class="text-white font-bold block mb-1">&nbsp;</span>
-                            * $\sigma$: Synergy Multiplier Target <span class="text-purple-400 font-bold">(1.25 Capstone Match)</span>[cite: 1]<br>
-                            * $\text{If Check Cooldown Block } \Delta \le 8 \to W_f = 0$
+                        <div class="space-y-1.5">
+                            <span class="text-gray-200 font-bold block mb-1 uppercase tracking-wider text-[10px] hidden md:block">&nbsp;</span>
+                            <div>• <span class="text-purple-400 font-bold font-serif italic">&sigma;</span> (Sigma) : Synergy Multiplier Target <span class="text-purple-400/80 font-bold ml-1">(1.25 Capstone Match)</span></div>
+                            <div class="text-amber-500 bg-amber-950/20 border border-amber-900/30 p-2 rounded mt-2 font-sans">
+                                <span class="font-bold font-mono">Global Lockout Filter:</span> If Level Delta (<span class="font-serif italic">&Delta;</span>) &le; 8, then <span class="font-serif italic">W<sub>f</sub></span> = 0
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -179,7 +183,7 @@
                             </tr>
                         </thead>
                         <tbody id="auditTableBody">
-                            <!-- Populated in real-time by evaluation handler -->
+                            <!-- Populated in real-time by engine scripts -->
                         </tbody>
                     </table>
                 </div>
@@ -197,7 +201,9 @@
 
         </div>
     </main>
-<footer class="max-w-7xl mx-auto px-6 mt-8 pt-6 border-t border-gray-900 text-center text-xs font-mono text-gray-500 space-y-2">
+
+    <!-- SYSTEM DESIGNER CREDITS & METHODOLOGY DISCLAIMER FOOTER -->
+    <footer class="max-w-7xl mx-auto px-6 mt-8 pt-6 border-t border-gray-900 text-center text-xs font-mono text-gray-500 space-y-2">
         <div>
             System Engine Architecture conceived, designed, and optimized by 
             <span class="text-indigo-400 font-bold tracking-wider">BRS404</span>.
@@ -209,19 +215,23 @@
             To bring this logic to life in an interactive canvas, the specific algebraic mathematical formulas, programmatic syntax, and execution code were fully AI-generated to fit my functional requirements. This page serves purely as an automated proof-of-concept simulation to demonstrate the real-time execution of the behavioral system I designed.
         </div>
     </footer>
+
     <!-- INJECTION ENGINE MODULE PIPELINE CODES -->
     <script type="module">
         const N = 8; // Global Cooldown level distance barrier constraints
         const LocalHistoryLog = new Map();
 
-        // 1. Master Pool Registry Data Structure Architecture
-        const TALENT_REGISTRY = {
+        // 1. Master Pool Registry Data Structure (Now with Browser Persistence)
+        const DEFAULT_TALENTS = {
             1001: { id: 1001, name: "Pyroblast Ignite", tags: ["fire", "throughput"], baseWeight: 100, isCapstone: false, requires: [] },
             1002: { id: 1002, name: "Combustion Drive", tags: ["fire", "utility"], baseWeight: 100, isCapstone: false, requires: [] },
             1003: { id: 1003, name: "Phoenix Singularity", tags: ["fire", "throughput"], baseWeight: 50, isCapstone: true, requires: [1001, 1002] },
             2001: { id: 2001, name: "Ice Barrier Mastery", tags: ["frost", "survivability"], baseWeight: 100, isCapstone: false, requires: [] },
             3001: { id: 3001, name: "Shattered Feedback Shield", tags: ["physical", "survivability", "melee"], baseWeight: 100, isCapstone: false, requires: [] }
         };
+
+        const storedRegistry = localStorage.getItem('CUSTOM_TALENT_REGISTRY');
+        const TALENT_REGISTRY = storedRegistry ? JSON.parse(storedRegistry) : { ...DEFAULT_TALENTS };
 
         // DOM Mapping Anchors
         const sliderLevel = document.getElementById('sliderLevel');
@@ -271,9 +281,12 @@
             // Append custom entity structure to system runtime dictionary
             TALENT_REGISTRY[id] = { id, name, tags, baseWeight, isCapstone, requires: isCapstone ? [1001, 1002] : [] };
             
+            // Serialize the updated map directly into browser memory
+            localStorage.setItem('CUSTOM_TALENT_REGISTRY', JSON.stringify(TALENT_REGISTRY));
+
             // Render interface update confirmation triggers
             injectionForm.reset();
-            alert(`Node "${name}" successfully injected into active rolling matrix pool profile.`);
+            alert(`Node "${name}" successfully saved to persistent memory pool.`);
             processPipelineSieveEngine();
         });
 
@@ -330,7 +343,7 @@
                 } else {
                     talent.tags.forEach(tag => {
                         if (negativeBiases.includes(tag)) {
-                            currentWeight *= 0.15; // $\gamma$ parameter impact application
+                            currentWeight *= 0.15; // Gamma parameter impact application
                         }
                     });
                 }
@@ -345,11 +358,11 @@
                 const t = candidate.talent;
                 let workingWeight = candidate.weight;
 
-                // Check and scale Capstone prerequisite intersection combinations[cite: 1]
+                // Check and scale Capstone prerequisite intersection combinations
                 if (t.isCapstone && t.requires.length > 0) {
                     const matches = t.requires.filter(id => activeOwnedTalents.includes(id));
                     if (matches.length === t.requires.length) {
-                        workingWeight *= 1.25; // Full synergy amplification factor[cite: 1]
+                        workingWeight *= 1.25; // Full synergy amplification factor
                     } else if (matches.length > 0) {
                         workingWeight *= 1.10;
                     }
